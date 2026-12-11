@@ -1,7 +1,14 @@
-<h1 class="mb-3">Fatti sui gatti</h1>
+<div class="page-header mb-4">
+  <span class="badge-tag">CatFact API</span>
+  <h1 class="fw-bold mt-2 mb-1">Curiosità sui gatti</h1>
+  <p class="text-body-secondary mb-0">Scopri una nuova curiosità casuale ad ogni clic.</p>
+</div>
 
 @if (loading()) {
-  <div class="spinner-border text-primary" role="status"></div>
+  <div class="d-flex align-items-center gap-3 my-4">
+    <div class="spinner-border text-primary" role="status"></div>
+    <span class="text-body-secondary">Caricamento curiosità in corso...</span>
+  </div>
 }
 
 @if (errore(); as msg) {
@@ -9,14 +16,20 @@
 }
 
 @if (fatto(); as f) {
-  <div class="card">
-    <div class="card-body">
-      <p class="card-text fs-5">{{ f.fact }}</p>
-      <p class="text-body-secondary mb-0">Lunghezza: {{ f.length }} caratteri</p>
+  <div class="card fact-card">
+    <div class="card-body p-4 p-md-5">
+      <div class="quote-mark">“</div>
+      <p class="card-text fact-text mb-4">{{ f.fact }}</p>
+      <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+        <span class="length-pill">{{ f.length }} caratteri</span>
+        <button class="btn btn-primary" (click)="nuovoFatto()" [disabled]="loading()">
+          Nuovo fatto
+        </button>
+      </div>
     </div>
   </div>
+} @else if (!loading()) {
+  <button class="btn btn-primary mt-3" (click)="nuovoFatto()" [disabled]="loading()">
+    Nuovo fatto
+  </button>
 }
-
-<button class="btn btn-primary mt-3" (click)="nuovoFatto()" [disabled]="loading()">
-  Nuovo fatto
-</button>

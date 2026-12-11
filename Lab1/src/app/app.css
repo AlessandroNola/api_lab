@@ -1,0 +1,44 @@
+.app-container {
+  max-width: 860px;
+}
+
+.custom-navbar {
+  background: rgba(9, 13, 22, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.85rem 0;
+}
+
+.navbar-brand {
+  color: #f8fafc;
+  font-size: 1.2rem;
+  letter-spacing: -0.3px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 12px #3b82f6;
+}
+
+.custom-pill {
+  color: #94a3b8;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem !important;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.custom-pill:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.custom-pill.active {
+  color: #ffffff !important;
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+}
